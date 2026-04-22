@@ -1,0 +1,139 @@
+@import url('https://fonts.googleapis.com/css2?family=Archivo+Black&family=Archivo:wght@400;500;600;700;800;900&family=Dancing+Script:wght@700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Lions Seminovos — Dark by default */
+@layer base {
+  :root {
+    /* Background black, text white */
+    --background: 0 0% 4%;
+    --foreground: 0 0% 98%;
+
+    --card: 0 0% 7%;
+    --card-foreground: 0 0% 98%;
+
+    --popover: 0 0% 6%;
+    --popover-foreground: 0 0% 98%;
+
+    /* Lions red */
+    --primary: 0 85% 50%;
+    --primary-foreground: 0 0% 100%;
+    --primary-glow: 0 90% 60%;
+
+    --gold: 45 100% 52%;
+    --gold-foreground: 0 0% 8%;
+
+    --secondary: 0 0% 10%;
+    --secondary-foreground: 0 0% 98%;
+
+    --muted: 0 0% 10%;
+    --muted-foreground: 0 0% 60%;
+
+    --accent: 0 0% 14%;
+    --accent-foreground: 0 0% 98%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 0 0% 14%;
+    --input: 0 0% 12%;
+    --ring: 0 85% 50%;
+
+    --radius: 0.25rem;
+
+    /* Brand surfaces */
+    --ink: 0 0% 4%;
+    --ink-soft: 0 0% 8%;
+    --surface: 0 0% 7%;
+
+    /* Gradients */
+    --gradient-hero: linear-gradient(180deg, hsl(0 0% 0% / 0.2) 0%, hsl(0 0% 0% / 0.85) 100%);
+    --gradient-red: linear-gradient(135deg, hsl(0 85% 50%) 0%, hsl(0 75% 35%) 100%);
+    --gradient-dark: linear-gradient(180deg, hsl(0 0% 8%) 0%, hsl(0 0% 3%) 100%);
+    --gradient-voucher: linear-gradient(135deg, hsl(0 85% 48%) 0%, hsl(0 75% 28%) 100%);
+    --gradient-radial-red: radial-gradient(circle at 50% 100%, hsl(0 85% 45% / 0.35) 0%, transparent 60%);
+
+    /* Shadows */
+    --shadow-card: 0 20px 50px -20px hsl(0 0% 0% / 0.6);
+    --shadow-cta: 0 12px 30px -8px hsl(0 85% 48% / 0.55);
+    --shadow-glow: 0 0 60px hsl(0 90% 60% / 0.35);
+
+    --transition-base: cubic-bezier(0.22, 1, 0.36, 1);
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: 'Archivo', system-ui, sans-serif;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: 'Archivo Black', 'Archivo', system-ui, sans-serif;
+    letter-spacing: -0.02em;
+    line-height: 0.95;
+  }
+
+  /* Custom scrollbar */
+  ::-webkit-scrollbar { width: 10px; height: 10px; }
+  ::-webkit-scrollbar-track { background: hsl(var(--background)); }
+  ::-webkit-scrollbar-thumb { background: hsl(var(--primary) / 0.6); border-radius: 999px; }
+  ::-webkit-scrollbar-thumb:hover { background: hsl(var(--primary)); }
+}
+
+@layer utilities {
+  .text-display {
+    font-family: 'Archivo Black', system-ui, sans-serif;
+    letter-spacing: -0.03em;
+    line-height: 0.9;
+  }
+
+  .font-script {
+    font-family: 'Dancing Script', cursive;
+  }
+
+  .container-x {
+    @apply mx-auto w-full max-w-[1400px] px-5 md:px-8 lg:px-12;
+  }
+
+  .marquee-track {
+    animation: marquee 30s linear infinite;
+  }
+
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+
+  /* Glow text */
+  .text-glow-red {
+    text-shadow: 0 0 30px hsl(0 90% 55% / 0.6);
+  }
+
+  /* Subtle grain */
+  .bg-grain::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image: radial-gradient(hsl(0 0% 100% / 0.03) 1px, transparent 1px);
+    background-size: 3px 3px;
+    pointer-events: none;
+  }
+
+  .glass-dark {
+    background: hsl(0 0% 6% / 0.7);
+    backdrop-filter: blur(14px) saturate(140%);
+    -webkit-backdrop-filter: blur(14px) saturate(140%);
+    border: 1px solid hsl(0 0% 100% / 0.06);
+  }
+}
